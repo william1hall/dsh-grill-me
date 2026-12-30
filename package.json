@@ -1,0 +1,53 @@
+{
+  "name": "dsh-grill-me",
+  "version": "0.1.0",
+  "description": "Antigravity 风格的 /grill-me 需求访谈：一次一题、推荐答案卡片、先查代码库，直到达成共识；支持 /grill（含 /grill me 写法）与 /plan /grill-me 组合。",
+  "type": "module",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test --test-isolation=none test/plugin.test.mjs"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./package.json": "./package.json",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "icon": "./icon.svg",
+  "files": [
+    "index.js",
+    "cordis.patch.yml",
+    "assets/grill-me.md",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "test"
+  ],
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "grill-me",
+    "skill",
+    "interview"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/william1hall/dsh-grill-me.git"
+  },
+  "homepage": "https://github.com/william1hall/dsh-grill-me#readme",
+  "bugs": {
+    "url": "https://github.com/william1hall/dsh-grill-me/issues"
+  },
+  "license": "MIT",
+  "engines": {
+    "dsh": "^0.4.0-rc.2"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  }
+}

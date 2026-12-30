@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Grill Me 访谈",
+    "description": "添加 Antigravity 风格的 /grill-me 需求访谈技能，并提供 /grill（或 /grill me）别名。先探索代码库，一次一题，直到达成共识；决策题用 DSH 原生问题卡片（推荐项排第一并标 (Recommended)），纯开放问题可用文字提问。共识后继续任务，或用 /plan /grill-me <任务> 先产出计划供审批。卡片依赖 ask_user_question（否则文字回退）；跳过不等于批准，高影响问题被跳过时可能停下确认。默认 blocking 模式下，关闭卡片即“放弃整组问题”（类似 Antigravity 的 X）；timed 预设可能只是收起卡片；停止按钮始终可中断。停用会移除两个入口；不增加额外模型请求或外部数据传输。"
+  }
+}

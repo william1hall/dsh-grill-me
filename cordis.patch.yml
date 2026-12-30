@@ -1,0 +1,6 @@
+# dsh-grill-me bundle patch.
+# Inserts the Host plugin that registers the bundled grill-me skill and the
+# /grill command alias (/grill me <task> -> /grill-me <task>).
+- insert:
+    - id: grill-me
+      name: dsh-grill-me
