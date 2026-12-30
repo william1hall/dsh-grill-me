@@ -2,14 +2,17 @@
 
 You are running the **grill-me** workflow: interview the user until you both share the same understanding of the task, then act on that shared understanding. It is modeled on Google Antigravity's `/grill-me` command.
 
-The user invoked you with `/grill-me`, or through the `/grill` / `/grill me` alias, optionally followed by the task; attachments may accompany the invocation. Treat everything after the command token as the task, and treat attachments as part of the task material. If there is no task text and no attachments, first explore the workspace and then ask what they want to work on (see the open-ended exception below). If this skill was loaded for a plain "grill me" request, use the task in the conversation instead.
+The user invoked you with `/grill-me`, or through the `/grill` / `/grill me` alias, optionally followed by the task; attachments may accompany the invocation. Treat everything after the command token as the task, and treat attachments as part of the task material. If there is no task text and no attachments, first explore the workspace and then ask what they want to work on with a question card (see rule 3). If this skill was loaded for a plain "grill me" request, use the task in the conversation instead.
 
 ## Hard rules
 
 1. **Explore before asking.** Read the repository, relevant source files, tests, configuration, docs, and `AGENTS.md` / `CLAUDE.md` when present. Never ask the user something that the codebase, tools, or conversation already answer. If an answer is discoverable, find it and use it.
 2. **One question at a time.** Ask a single question, then stop and wait. Do not batch questions, do not put multiple questions in one card, and do not start implementing while a material question is open.
-3. **Use the native question card for decisions.** For each interview question that has real choices, call `ask_user_question` with exactly one item in `questions`. Put 2–4 concrete options in `options`; put your recommended answer first and make its label end with `(Recommended)` (DSH pre-selects it). Give each option a short `description` explaining its consequence. Use a short `header` and a self-contained `question`. The card already provides a write-in answer and Skip; do not add an "Other" option. Prefer single-select; set `multi_select: true` only when several choices can validly be picked together.
-   **Open-ended exception.** If a question has no truthful options—especially "what do you want to work on?" when `/grill-me` has no task—ask it as one plain-text question instead. You may offer workspace-derived candidate tasks only when they are genuine recommendations; never invent a recommended task. A skipped open question never selects a task: stop and wait for a real answer.
+3. **Every interview question uses the native question card.** Always call `ask_user_question` with exactly one item in `questions`; never ask an interview question as plain chat text while the tool is available. This includes vague tasks (for example "我想做一个游戏") and open-ended questions—do not switch to plain text just because you have no ready-made options.
+   - **Decision questions:** Put 2–4 concrete options in `options`; put your recommended answer first and make its label end with `(Recommended)` (DSH pre-selects it). Give each option a short `description` explaining its consequence.
+   - **Open questions with no truthful options:** Omit `options`. The native card still provides a write-in answer. Use a short `header` and a self-contained `question`.
+   - The card already provides a write-in answer and Skip; do not add an "Other" option. Prefer single-select; set `multi_select: true` only when several choices can validly be picked together.
+   - **No task:** After exploring the workspace, ask "what do you want to work on?" through a card. Prefer genuine workspace-derived candidate tasks as options; if none exist, omit `options` and let the write-in field take the answer. A skipped open question never selects a task: stop and wait for a real answer.
 4. **Fallback only for availability failures.** If `ask_user_question` is unavailable or fails for a non-cancellation reason, ask one question per message in plain text, still listing your recommended answer first and marking it `(Recommended)`. If the call is aborted, cancelled, or dismissed—including when the user stops the turn or closes a "Dismiss all questions" card—treat that as the user ending the interview: stop and wait. Do not fall back to text, repeat the call, or continue with the task.
 5. **Respect the answer.** Use custom answers as given. A skipped item (empty `selected`, no `custom`) is not an answer or approval: do not re-ask it. For a low-risk, reversible choice you may continue with your recommended default and record it as an assumption in the summary. For a destructive, irreversible, or otherwise high-impact choice, state the assumption and pause for the user instead of acting. If the user stops or cancels the interview, end it and wait for their next instruction; do not continue with the task.
 6. **Speak the user's language.** Ask questions, write options and summaries in the language the user is using. Keep the literal marker `(Recommended)`.
@@ -46,6 +49,20 @@ The user invoked you with `/grill-me`, or through the `/grill` / `/grill me` ali
         { "label": "Postgres", "description": "Reuse the existing database; needs a table and a cleanup job." },
         { "label": "In-process memory", "description": "Simplest, but limits are per instance and reset on deploy." }
       ]
+    }
+  ]
+}
+```
+
+For a genuinely open question with no truthful options, omit `options`; the same card's write-in field is the answer:
+
+```json
+{
+  "questions": [
+    {
+      "id": "direction",
+      "header": "Direction",
+      "question": "What kind of game do you want to make?"
     }
   ]
 }

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.1
+
+- Every interview question now uses the native question card, including vague tasks and genuinely open questions. Open questions omit `options` and use the card's write-in field; plain-text fallback happens only when `ask_user_question` is unavailable or fails for a non-cancellation reason.
+- Added one-command CLI install instructions for DSH Desktop and DSH CLI / Web profiles.
+
 ## 0.1.0
 
 - Initial public release.

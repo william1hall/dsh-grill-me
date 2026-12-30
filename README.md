@@ -13,11 +13,19 @@
 
 ## English quick start
 
-`dsh-grill-me` adds an Antigravity-style `/grill-me` interview to DeepSeek Harness. The agent explores the codebase first, then asks one question at a time; decision questions use DSH's native question cards with a `(Recommended)` option first. When the task is understood it continues; `/plan /grill-me <task>` produces an implementation plan for approval before code changes.
+`dsh-grill-me` adds an Antigravity-style `/grill-me` interview to DeepSeek Harness. The agent explores the codebase first, then asks one question at a time using DSH's native question cards: decision questions offer options with a `(Recommended)` choice first, and genuinely open questions use an optionless card with a write-in field. When the task is understood it continues; `/plan /grill-me <task>` produces an implementation plan for approval before code changes.
 
-**Requirements:** DSH `^0.4.0-rc.2`, and the `ask_user_question` tool for cards (most presets include it; otherwise questions fall back to one-at-a-time chat).
+**Requirements:** DSH `^0.4.0-rc.2`, and the `ask_user_question` tool for cards (most presets include it; plain-text fallback happens only when the tool is unavailable or fails non-cancellation).
 
-**Install from GitHub:** open **Plugins → Add plugin** in DSH and enter `github:william1hall/dsh-grill-me` (or `https://github.com/william1hall/dsh-grill-me`). Enable the bundle if DSH asks. If the `/` menu has not updated, refresh the page or open a new session.
+**Install with one command (DSH Desktop):** install the app's `dsh` command first via **Application → Manage dsh Command… → Install** (Windows) or **DeepSeek Harness → Manage dsh Command… → Install** (macOS), then run:
+
+```bash
+dsh plugin --profile desktop add github:william1hall/dsh-grill-me
+```
+
+DSH CLI / Web profile users: `dsh plugin --profile web add github:william1hall/dsh-grill-me` (replace `web` with your profile name).
+
+**Or install from the UI:** open **Plugins → Add plugin** in DSH and enter `github:william1hall/dsh-grill-me` (or `https://github.com/william1hall/dsh-grill-me`). Enable the bundle if DSH asks. If the `/` menu has not updated, refresh the page or open a new session.
 
 **Use:** `/grill-me <task>` · `/grill <task>` · `/grill me <task>` · `/plan /grill-me <task>`. A bare `/grill` or `/grill-me` starts with no task.
 
@@ -27,6 +35,28 @@
 
 **要求**：DSH `^0.4.0-rc.2`（在 0.4.0-rc.2 上开发测试）。问题卡片依赖会话具备 `ask_user_question` 工具；缺少该工具或调用因非取消原因失败时，会退回文字提问。
 
+### 一键安装（命令行）
+
+DSH Desktop 用户需要先安装应用自带的 `dsh` 命令：Windows 菜单栏 **应用 → 管理 dsh 命令… → 安装**；macOS 菜单栏 **DeepSeek Harness → Manage dsh Command… → Install**。重开终端后运行：
+
+```powershell
+dsh plugin --profile desktop add github:william1hall/dsh-grill-me
+```
+
+DSH CLI / Web profile 用户（把 `web` 换成你的 profile 名）：
+
+```powershell
+dsh plugin --profile web add github:william1hall/dsh-grill-me
+```
+
+固定版本：
+
+```powershell
+dsh plugin --profile desktop add github:william1hall/dsh-grill-me#v0.1.1
+```
+
+> 只有桌面端安装的 `dsh` 命令能管理 `desktop` profile；从 npm 单独安装的 `dsh` 会拒绝该 profile。也可以用下面的图形界面方式安装。
+
 ### 从 GitHub 安装
 
 1. 在 DSH 侧边栏打开 **Plugins → Add plugin**（中文界面为“插件 → 添加插件”）。
@@ -35,14 +65,6 @@
 4. 刷新页面或新建会话，让 `/` 菜单拿到最新目录。
 
 > 从 Git 安装需要 DSH 能访问 GitHub。若网络访问 GitHub 不稳定，可把仓库镜像到其他 Git 托管，或下载 zip 解压后用本地目录安装。
-### 一键安装
-
-DSH Desktop 用户请先在应用菜单安装自带的 `dsh` 命令
-（Windows：**应用 → 管理 dsh 命令… → 安装**；macOS：**DeepSeek Harness → Manage dsh Command… → Install**），然后运行：
-
-```powershell
-dsh plugin --profile desktop add github:william1hall/dsh-grill-me
-```
 
 ### 本地目录安装（开发）
 
@@ -55,7 +77,7 @@ dsh plugin --profile desktop add github:william1hall/dsh-grill-me
 - 输入 `/grill-me <任务>`：直接触发访谈；技能也会出现在输入框的 `/` 菜单里。
 - 输入 `/grill <任务>`：等价别名（由 `/grill` 命令转发到 `/grill-me`，附件也会一并转发）。也兼容原来的 `/grill me <任务>` 写法；单独输入 `/grill` 等同于 `/grill-me`。
 - 输入 `/plan /grill-me <任务>`：先访谈，达成共识后产出实施计划并进入 DSH 的计划审批，批准前不改代码。
-- 不带任务直接输入 `/grill-me`：先探索工作区，再问你想做什么；纯开放问题会直接用文字一次一问，不编造选项。
+- 不带任务直接输入 `/grill-me`：先探索工作区，再通过问题卡片问你想做什么；有真实候选项就给选项，否则用无选项卡片让你直接填写。
 
 示例：
 
@@ -66,12 +88,12 @@ dsh plugin --profile desktop add github:william1hall/dsh-grill-me
 ## 访谈体验
 
 - 先探索代码库、文档、测试和现有模式，只问代码回答不了的问题。
-- 一次只问一个问题。决策题用 DSH 原生问题卡片呈现，提供 2–4 个选项。
+- 一次只问一个问题。所有访谈问题都用 DSH 原生问题卡片呈现；决策题提供 2–4 个选项。
 - 推荐答案排在第一位并标记 `(Recommended)`（DSH 会默认预选）；可点选、自由输入或跳过。
-- 纯开放、没有真实可选项的问题（例如无任务时问“想做什么”）会直接用文字一次一问，不编造推荐任务。
+- 真正开放、没有真实可选项的问题（例如无任务时问“想做什么”）使用无选项卡片（仍由同一张卡片提供输入框），不会退回纯聊天提问，也不编造推荐任务。
 - 沿决策树逐层追问，每个回答决定下一题，直到没有会影响结果的关键分歧。
 - 跳过不等于批准：不重复问；低风险、可逆的决定可以采用推荐默认值并写明假设，高风险或不可逆的决定先说明假设并停下确认。
-- 没有 `ask_user_question` 工具，或调用因非取消原因失败时，退回为一次一题的聊天文字提问；若用户停止、取消或放弃整组问题，则结束访谈并等待下一步。
+- 只有在没有 `ask_user_question` 工具，或调用因非取消原因失败时，才退回为一次一题的聊天文字提问；若用户停止、取消或放弃整组问题，则结束访谈并等待下一步。
 - 访谈语言跟随用户；`/` 菜单说明目前为中文，插件页（Plugins）的标题与描述提供中英文。
 
 ## 收尾行为
@@ -95,7 +117,7 @@ dsh plugin --profile desktop add github:william1hall/dsh-grill-me
 
 - Host 插件（`index.js`）注册一个内置技能 provider 和一个可选的 `/grill` 命令。
 - `/grill` 只负责把任务包装成一条以 `/grill-me` 开头的用户消息交给 DSH；随后 DSH 的技能注入机制加载 `assets/grill-me.md` 中的完整访谈指令。
-- 决策题的提问通过会话已有的 `ask_user_question` 工具完成，因此没有自绘 UI；卡片关闭、跳过和取消行为遵循当前预设下的 DSH 原生实现。
+- 所有访谈提问都通过会话已有的 `ask_user_question` 工具完成，因此没有自绘 UI；有明确选项的决策题给出选项，开放问题使用无选项卡片。卡片关闭、跳过和取消行为遵循当前预设下的 DSH 原生实现。
 - `/plan /grill-me <任务>` 依赖 DSH 的 plan mode：`/plan` 先进入计划模式并提交后面的任务消息，技能在计划模式下走 `exit_plan_mode` 审批流程。
 
 ## 常见问题
@@ -107,7 +129,7 @@ dsh plugin --profile desktop add github:william1hall/dsh-grill-me
 先确认插件已在 **Plugins** 中安装并启用，然后刷新页面（`Ctrl+R`）或打开一个新会话。旧的已打开会话可能仍缓存着旧的命令/技能目录。
 
 **没有出现问题卡片，只看到文字提问？**
-当前会话的 preset 没有 `ask_user_question` 工具，或该工具因非取消原因不可用。本插件会自动退回为一次一题的文字提问；若需要卡片，请换用带该工具的 preset（默认 Standard/Cordis 等预设通常具备）。
+`/grill-me` 在工具可用时应始终通过问题卡片提问，包括开放问题。只有当前会话的 preset 没有 `ask_user_question` 工具，或该工具因非取消原因不可用时，才会退回一次一题的文字提问。若工具已启用却仍只看到文字问题，通常是指令没有被模型遵守；请刷新/重试，并可以把该次会话反馈给我。
 
 **关闭问题卡片后访谈继续了吗？**
 在当前默认 blocking 模式下，卡片 X 是“放弃整组问题”，会取消这次提问等待；技能也会结束访谈并等你下一步指示。需要立即停止整个运行时，仍可使用 DSH 的停止按钮。若预设使用 timed/keyed 模式，关闭卡片可能只是收起，问题仍可回答。

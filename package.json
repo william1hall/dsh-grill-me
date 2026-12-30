@@ -1,6 +1,6 @@
 {
   "name": "dsh-grill-me",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Antigravity 风格的 /grill-me 需求访谈：一次一题、推荐答案卡片、先查代码库，直到达成共识；支持 /grill（含 /grill me 写法）与 /plan /grill-me 组合。",
   "type": "module",
   "main": "index.js",

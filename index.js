@@ -28,7 +28,7 @@ const RESOURCE_BASE = {
 }
 const INVOCATION = { modelInvocable: true, userInvocable: true }
 const SKILL_DESCRIPTION =
-  'Antigravity 风格的 /grill-me 需求访谈：先探索代码库，再一次只问一个问题，用 DSH 原生问题卡片给出排在第一位的 (Recommended) 推荐答案和可选项，逐层追问直到与用户达成共识；共识后再开始工作，用 /plan /grill-me <任务> 时先产出实施计划供审批。当用户输入 /grill-me、/grill 或 /grill me、说“grill me”、或要求在动手前被逐项追问需求时使用。'
+  'Antigravity 风格的 /grill-me 需求访谈：先探索代码库，再一次只问一个问题，所有访谈问题都用 DSH 原生问题卡片（有选项时推荐答案排第一并标 (Recommended)；开放问题用无选项卡片直接填写），逐层追问直到与用户达成共识；共识后再开始工作，用 /plan /grill-me <任务> 时先产出实施计划供审批。当用户输入 /grill-me、/grill 或 /grill me、说“grill me”、或要求在动手前被逐项追问需求时使用。'
 
 const CANDIDATE = {
   name: SKILL_NAME,
