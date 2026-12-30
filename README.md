@@ -35,6 +35,14 @@
 4. 刷新页面或新建会话，让 `/` 菜单拿到最新目录。
 
 > 从 Git 安装需要 DSH 能访问 GitHub。若网络访问 GitHub 不稳定，可把仓库镜像到其他 Git 托管，或下载 zip 解压后用本地目录安装。
+### 一键安装
+
+DSH Desktop 用户请先在应用菜单安装自带的 `dsh` 命令
+（Windows：**应用 → 管理 dsh 命令… → 安装**；macOS：**DeepSeek Harness → Manage dsh Command… → Install**），然后运行：
+
+```powershell
+dsh plugin --profile desktop add github:william1hall/dsh-grill-me
+```
 
 ### 本地目录安装（开发）
 
